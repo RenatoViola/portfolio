@@ -1,6 +1,6 @@
 # Renato Viola — personal portfolio
 
-A responsive, buildless HTML/CSS/JavaScript portfolio. Site source and deployable files are in `dist/`.
+A responsive, buildless HTML/CSS/JavaScript portfolio. Edit the site in `docs/`.
 
 ## Local preview
 
@@ -8,19 +8,17 @@ Run `node preview.mjs` from this directory, then visit the printed local URL.
 
 ## Editing
 
-- `dist/index.html`: content, real links, featured dissertation, and six explicit project placeholders.
-- `dist/styles.css`: design tokens, responsive layouts, portrait treatments, reduced-motion styling.
-- `dist/app.js`: portrait tilt/reveal and section navigation state.
-- `dist/assets/renato-viola.png`: user-provided portrait, copied without image alteration.
+- `docs/index.html`: featured dissertation, six university projects, experience, and contact links.
+- `docs/styles.css`: design tokens, responsive layouts, portrait treatments, and reduced-motion styling.
+- `docs/app.js`: portrait tilt/reveal and section navigation state.
+- `docs/assets/renato-viola.png`: portrait.
 
-Replace the six `.placeholder-project` articles when project details are supplied. Add repository or live-demo links only when verified. The featured project artwork is an abstract SVG concept illustration, not an application screenshot.
+Each `.project-card` holds the description, collaborator credits, technologies, and demo and repository links. The featured dissertation includes an SVG illustration, a direct PDF link, and separate editor and player videos.
 
-The site intentionally contains no CV download, phone number, contact form, analytics, or live demo claims. Contact links are LinkedIn, GitHub, and the supplied professional email. Critical TechWorks is a completed role. Cloud infrastructure and DevOps are described as growth interests.
-
-Content sources: supplied CV and user-approved clarifications, plus the dissertation repository README. The CV itself is not included in this project.
+Contact links are LinkedIn, GitHub, and email. The portfolio content draws on the supplied CV, project reports, and linked repositories.
 
 The Google Fonts stylesheet is optional: local system font fallbacks preserve usability if it is unavailable. There are no JavaScript package dependencies or build step.
 
 ## Sites publishing
 
-The Site identity and static directory are recorded in `.openai/hosting.json`. Use the Sites skill's source workflow helper to synchronize source and package the static directory before publishing. Keep deployment archives outside this source directory.
+The Site identity and static directory are recorded in `.openai/hosting.json`. Copy `docs/` into a clean `dist/` directory when packaging a Sites deployment. The Sites source workflow helper synchronizes source and packages `dist/`. Keep deployment archives outside this checkout.
