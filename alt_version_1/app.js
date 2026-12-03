@@ -88,21 +88,27 @@ function setupPortrait(onSelect) {
 
 function setupTargetRange() {
   const range = document.querySelector(".target-range");
-  const field = range.querySelector(".range-field");
   const canvas = range.querySelector(".range-canvas");
   const flight = range.querySelector(".range-flight");
-  const targets = range.querySelector(".range-targets");
+  const launcher = range.querySelector(".range-launcher");
+  const preview = range.querySelector(".range-trajectory");
+  const path = preview.querySelector("polyline");
+  const targets = [...range.querySelectorAll(".range-targets a")];
   const settingLabel = range.querySelector(".range-setting");
   const itemLabel = range.querySelector(".range-item");
+  const status = range.querySelector(".range-status");
   const instructions = document.getElementById("range-instructions");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const launchPoint = { x: .5, y: .86 };
   const loadouts = {
-    sketch: { setting: "Painted hills", item: "Paper airplane", verb: "Fly a paper airplane", duration: 540, arc: .10 },
-    winter: { setting: "Norwegian snowfield", item: "Snowball", verb: "Throw a snowball", duration: 460, arc: .15 },
-    kratos: { setting: "Greek hillside", item: "Throwing axe", verb: "Throw an axe", duration: 520, arc: .09 },
-    bond: { setting: "Estate at dusk", item: "Pulse blaster", verb: "Fire a pulse", duration: 290, arc: 0 }
+    sketch: { setting: "Painted hills", item: "Paper airplane", duration: 680, arc: .10 },
+    winter: { setting: "Norwegian snowfield", item: "Snowball", duration: 590, arc: .14 },
+    kratos: { setting: "Greek hillside", item: "Throwing axe", duration: 640, arc: .09 },
+    bond: { setting: "Estate at dusk", item: "Pulse blaster", duration: 330, arc: 0 }
   };
   let renderer;
+  let aimingPointer;
+  let aimedTarget;
   let activeShot;
 
   function useFlatRange() {
@@ -114,88 +120,160 @@ function setupTargetRange() {
     if (!entries.some(entry => entry.isIntersecting)) return;
     whenVisible.disconnect();
     import("./range.mjs").then(({ makeRange }) => {
-      renderer = makeRange(canvas, range.dataset.theme);
+      renderer = makeRange(canvas, range.dataset.theme, launchPoint);
       range.dataset.renderer = "three";
     }).catch(useFlatRange);
   });
   whenVisible.observe(range);
   canvas.addEventListener("webglcontextlost", useFlatRange);
 
-  function updateInstructions() {
-    instructions.textContent = reduceMotion.matches
-      ? "Choose a sign to open a section."
-      : loadouts[range.dataset.theme].verb + " at a sign to open that section.";
+  function stopAiming() {
+    if (aimingPointer === undefined) return;
+    const pointer = aimingPointer;
+    aimingPointer = undefined;
+    if (launcher.hasPointerCapture(pointer)) launcher.releasePointerCapture(pointer);
+    aimedTarget?.classList.remove("is-aimed");
+    aimedTarget = undefined;
+    preview.setAttribute("hidden", "");
+    delete range.dataset.aiming;
+  }
+
+  function cancelInteraction() {
+    stopAiming();
+    activeShot?.abort();
   }
 
   function selectTheme(theme) {
     if (theme === range.dataset.theme) return;
-    activeShot?.abort();
+    cancelInteraction();
+    status.textContent = "";
     range.dataset.theme = theme;
     const { setting, item } = loadouts[theme];
     settingLabel.textContent = setting;
     itemLabel.textContent = item;
-    updateInstructions();
     renderer?.setTheme(theme);
   }
 
-  function animateFlat(from, to, { duration, arc, signal }) {
-    const { width, height } = field.getBoundingClientRect();
-    const { x, y } = from;
-    const dx = (to.x - x) * width;
-    const dy = (to.y - y) * height;
-    flight.style.left = `${x * 100}%`;
-    flight.style.top = `${y * 100}%`;
+  function makeTrajectory(to) {
+    const arc = loadouts[range.dataset.theme].arc;
+    return progress => ({
+      x: launchPoint.x + (to.x - launchPoint.x) * progress,
+      y: launchPoint.y + (to.y - launchPoint.y) * progress - 4 * arc * progress * (1 - progress)
+    });
+  }
+
+  function sampleTrajectory(trajectory) {
+    return Array.from({ length: 25 }, (_, index) => trajectory(index / 24));
+  }
+
+  function readAim(event) {
+    const { left, top, width, height } = canvas.getBoundingClientRect();
+    const x = (event.clientX - left) / width;
+    const y = (event.clientY - top) / height;
+    if (x < 0 || x > 1 || y < 0 || y > 1) return null;
+
+    const distance = Math.hypot((x - launchPoint.x) * width, (y - launchPoint.y) * height);
+    const target = targets.find(sign => {
+      const bounds = sign.getBoundingClientRect();
+      return event.clientX >= bounds.left && event.clientX <= bounds.right &&
+        event.clientY >= bounds.top && event.clientY <= bounds.bottom;
+    });
+    return { point: { x, y }, target, distance };
+  }
+
+  function updateAim(event) {
+    const aim = readAim(event);
+    aimedTarget?.classList.remove("is-aimed");
+    aimedTarget = aim?.target;
+    aimedTarget?.classList.add("is-aimed");
+    preview.toggleAttribute("hidden", !aim);
+    if (!aim) return;
+
+    const endpoint = aim.distance >= 24 ? aim.point : { x: .5, y: .44 };
+    const points = sampleTrajectory(makeTrajectory(endpoint));
+    path.setAttribute("points", points.map(({ x, y }) => `${x},${y}`).join(" "));
+  }
+
+  function animateFlat(trajectory, { duration, signal }) {
     flight.hidden = false;
-    const animation = flight.animate([
-      { transform: "translate(-50%, -50%) scale(1.3)" },
-      { transform: `translate(-50%, -50%) translate(${dx / 2}px, ${dy / 2 - arc * height}px)` },
-      { transform: `translate(-50%, -50%) translate(${dx}px, ${dy}px) scale(.5)` }
-    ], { duration });
+    const frames = sampleTrajectory(trajectory).map(({ x, y }, index) => ({
+      left: `${x * 100}%`,
+      top: `${y * 100}%`,
+      transform: `translate(-50%, -50%) scale(${1.35 - .85 * index / 24})`
+    }));
+    const animation = flight.animate(frames, { duration });
     signal.addEventListener("abort", () => animation.cancel(), { once: true });
     return animation.finished.catch(() => {}).finally(() => { flight.hidden = true; });
   }
 
-  targets.addEventListener("click", async event => {
-    const target = event.target.closest("a");
-    if (!target || reduceMotion.matches || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    if (activeShot) return;
-
+  async function launch({ point, target }) {
     const shot = new AbortController();
     activeShot = shot;
     const { signal } = shot;
     const startingHash = window.location.hash;
-    const { left, top, width, height } = field.getBoundingClientRect();
-    const mark = target.querySelector(".range-bullseye").getBoundingClientRect();
-    const from = { x: .5, y: .91 };
-    const to = { x: (mark.left + mark.width / 2 - left) / width, y: (mark.top + mark.height / 2 - top) / height };
     const options = { ...loadouts[range.dataset.theme], signal };
+    const trajectory = makeTrajectory(point);
 
     try {
-      if (renderer) {
-        const rendered = await renderer.launch(from, to, options);
-        if (!rendered && !signal.aborted) await animateFlat(from, to, options);
-      } else {
-        await animateFlat(from, to, options);
+      if (!reduceMotion.matches) {
+        range.dataset.flying = "";
+        const rendered = await renderer?.launch(trajectory, options);
+        if (!rendered && !signal.aborted) await animateFlat(trajectory, options);
+        delete range.dataset.flying;
       }
 
-      if (!signal.aborted) {
-        target.classList.add("is-hit");
-        await new Promise(resolve => setTimeout(resolve, 135));
+      if (signal.aborted || window.location.hash !== startingHash) return;
+      if (!target) {
+        status.textContent = "Missed. Aim at a sign.";
+        return;
       }
-    } finally {
-      target.classList.remove("is-hit");
-      if (activeShot === shot) activeShot = undefined;
+
+      target.classList.add("is-hit");
+      await new Promise(resolve => setTimeout(resolve, 160));
       if (!signal.aborted && window.location.hash === startingHash) window.location.hash = target.hash;
+    } finally {
+      target?.classList.remove("is-hit");
+      delete range.dataset.flying;
+      activeShot = undefined;
     }
-  });
+  }
 
-  window.addEventListener("hashchange", () => activeShot?.abort());
-  reduceMotion.addEventListener("change", () => {
-    activeShot?.abort();
-    updateInstructions();
+  launcher.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || !event.isPrimary || activeShot || aimingPointer !== undefined) return;
+    event.preventDefault();
+    launcher.setPointerCapture(event.pointerId);
+    aimingPointer = event.pointerId;
+    status.textContent = "";
+    range.dataset.aiming = "";
+    updateAim(event);
   });
-  updateInstructions();
+  launcher.addEventListener("pointermove", event => {
+    if (event.pointerId === aimingPointer) updateAim(event);
+  });
+  launcher.addEventListener("pointerup", event => {
+    if (event.pointerId !== aimingPointer) return;
+    const aim = readAim(event);
+    stopAiming();
+    if (aim && aim.distance >= 24) void launch(aim);
+  });
+  for (const type of ["pointercancel", "lostpointercapture"]) {
+    launcher.addEventListener(type, event => {
+      if (event.pointerId === aimingPointer) stopAiming();
+    });
+  }
+
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape" && aimingPointer !== undefined) stopAiming();
+  });
+  window.addEventListener("blur", cancelInteraction);
+  window.addEventListener("hashchange", cancelInteraction);
+  reduceMotion.addEventListener("change", cancelInteraction);
+
+  launcher.style.left = `${launchPoint.x * 100}%`;
+  launcher.style.top = `${launchPoint.y * 100}%`;
+  launcher.hidden = false;
+  range.dataset.throwing = "";
+  instructions.textContent = "Hold the item, drag to aim, then release to throw. Hit a sign to open its section.";
   return selectTheme;
 }
 

@@ -79,6 +79,9 @@
         </header>
         <div class="range-field">
           <canvas class="range-canvas" aria-hidden="true"></canvas>
+          <svg class="range-trajectory" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true" hidden>
+            <polyline vector-effect="non-scaling-stroke"></polyline>
+          </svg>
           <div class="range-flight" aria-hidden="true" hidden></div>
           <nav class="range-targets" aria-label="Target range destinations">
             <a href="#projects"><span class="range-bullseye" aria-hidden="true"></span>Projects</a>
@@ -86,8 +89,12 @@
             <a href="#interests"><span class="range-bullseye" aria-hidden="true"></span>Interests</a>
             <a href="#contact"><span class="range-bullseye" aria-hidden="true"></span>Contact</a>
           </nav>
+          <div class="range-launcher" aria-hidden="true" hidden><span class="range-flight"></span></div>
         </div>
-        <div class="range-loadout"><span class="range-prop" aria-hidden="true"></span><span class="range-item">Paper airplane</span></div>
+        <div class="range-loadout">
+          <span class="range-prop" aria-hidden="true"></span><span class="range-item">Paper airplane</span>
+          <span class="range-status" role="status"></span>
+        </div>
       </section>
     </section>
 

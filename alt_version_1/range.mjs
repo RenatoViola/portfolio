@@ -41,7 +41,7 @@ function makeProjectiles() {
   return { sketch: paper, winter: snowball, kratos: axe, bond: pulse };
 }
 
-export function makeRange(canvas, initialTheme) {
+export function makeRange(canvas, initialTheme, launchPoint) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "low-power" });
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-6, 6, viewHeight / 2, -viewHeight / 2, .1, 50);
@@ -58,9 +58,26 @@ export function makeRange(canvas, initialTheme) {
   const scenery = new Map();
   let theme = initialTheme;
   let backdrop;
+  let flying = false;
 
   function draw() {
     renderer.render(scene, camera);
+  }
+
+  function placeProjectile(projectile, point, scale) {
+    projectile.position.set(
+      THREE.MathUtils.lerp(camera.left, camera.right, point.x),
+      viewHeight * (.5 - point.y),
+      5
+    );
+    projectile.scale.setScalar(scale);
+  }
+
+  function showReadyProjectile() {
+    const projectile = projectiles[theme];
+    placeProjectile(projectile, launchPoint, 1.65);
+    projectile.rotation.set(0, 0, 0);
+    projectile.visible = true;
   }
 
   function setTheme(key) {
@@ -69,7 +86,9 @@ export function makeRange(canvas, initialTheme) {
     backdrop = scenery.get(key);
     scene.background = backdrop.sky;
     scene.add(backdrop.group);
+    projectiles[theme].visible = false;
     theme = key;
+    showReadyProjectile();
     draw();
   }
 
@@ -81,6 +100,7 @@ export function makeRange(canvas, initialTheme) {
     camera.right = halfWidth;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
+    if (!flying) showReadyProjectile();
     draw();
   }
 
@@ -90,12 +110,11 @@ export function makeRange(canvas, initialTheme) {
   observer.observe(canvas);
   canvas.addEventListener("webglcontextlost", () => observer.disconnect(), { once: true });
 
-  function launch(from, to, { duration, arc, signal }) {
+  function launch(trajectory, { duration, signal }) {
     const projectile = projectiles[theme];
     const shotTheme = theme;
     const start = performance.now();
-    const direction = Math.atan2(from.y - to.y, (to.x - from.x) * (camera.right / camera.top));
-    projectile.visible = true;
+    flying = true;
 
     return new Promise(resolve => {
       function frame(now) {
@@ -103,16 +122,19 @@ export function makeRange(canvas, initialTheme) {
         const stopped = signal.aborted || lost || shotTheme !== theme;
         const progress = Math.min((now - start) / duration, 1);
         if (stopped || progress === 1) {
-          projectile.visible = false;
-          if (!lost) draw();
+          flying = false;
+          if (!lost) {
+            showReadyProjectile();
+            draw();
+          }
           resolve(!lost);
           return;
         }
 
-        const x = THREE.MathUtils.lerp(from.x, to.x, progress);
-        const y = THREE.MathUtils.lerp(from.y, to.y, progress) - Math.sin(Math.PI * progress) * arc;
-        projectile.position.set(THREE.MathUtils.lerp(camera.left, camera.right, x), viewHeight * (.5 - y), 5);
-        projectile.scale.setScalar(THREE.MathUtils.lerp(1.45, .68, progress));
+        const point = trajectory(progress);
+        const ahead = trajectory(Math.min(progress + .01, 1));
+        const direction = Math.atan2(point.y - ahead.y, (ahead.x - point.x) * (camera.right / camera.top));
+        placeProjectile(projectile, point, THREE.MathUtils.lerp(1.65, .56, progress));
         projectile.rotation.set(0, shotTheme === "winter" ? progress * 5 : 0,
           shotTheme === "kratos" ? -progress * Math.PI * 3 : direction);
         draw();
