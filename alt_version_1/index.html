@@ -44,17 +44,17 @@
         <figure class="portrait">
           <div class="portrait-stage">
             <div class="portrait-frame">
-              <img src="assets/sketch.jpg" id="portrait-sketch" width="635" height="900" alt="Renato’s hand-drawn caricature with a blue T-shirt and jeans" fetchpriority="high">
-              <img src="assets/norway.jpg" id="portrait-winter" width="674" height="900" alt="Renato in Norway wearing a snow-covered hat and jacket" loading="lazy" hidden>
+              <img src="assets/sketch.jpg" id="portrait-sketch" width="635" height="900" alt="Renato’s hand-drawn caricature with a blue T-shirt and jeans" loading="lazy" hidden>
+              <img src="assets/norway.jpg" id="portrait-winter" width="674" height="900" alt="Renato in Norway wearing a snow-covered hat and jacket" fetchpriority="high">
               <img src="assets/kratos.webp" id="portrait-kratos" width="712" height="950" alt="Renato with a full beard in Venice" loading="lazy" hidden>
               <img src="assets/bond.webp" id="portrait-bond" width="950" height="950" alt="Renato’s professional headshot" loading="lazy" hidden>
             </div>
           </div>
           <figcaption class="portrait-caption">
-            <span class="portrait-label" aria-live="polite">Self-portrait</span>
+            <span class="portrait-label" aria-live="polite">In Norway</span>
             <div class="portrait-controls" role="group" aria-label="Portrait view" hidden>
-              <button type="button" data-portrait="sketch" data-caption="Self-portrait" aria-controls="portrait-sketch" aria-pressed="true">Sketch</button>
-              <button type="button" data-portrait="winter" data-caption="In Norway" aria-controls="portrait-winter" aria-pressed="false">Winter</button>
+              <button type="button" data-portrait="sketch" data-caption="Self-portrait" aria-controls="portrait-sketch" aria-pressed="false">Sketch</button>
+              <button type="button" data-portrait="winter" data-caption="In Norway" aria-controls="portrait-winter" aria-pressed="true">Winter</button>
               <button type="button" data-portrait="kratos" data-caption="In Venice" aria-controls="portrait-kratos" aria-pressed="false">Kratos</button>
               <button type="button" data-portrait="bond" data-caption="Headshot" aria-controls="portrait-bond" aria-pressed="false">Bond</button>
             </div>
@@ -69,13 +69,13 @@
           <div><dt>German</dt><dd>A1</dd></div>
         </dl>
       </section>
-      <section class="target-range" aria-labelledby="range-title" data-theme="sketch">
+      <section class="target-range" aria-labelledby="range-title" data-theme="winter">
         <header class="range-header">
           <div>
             <h2 id="range-title" tabindex="-1">Target range</h2>
             <p id="range-instructions">Choose a sign to open a section.</p>
           </div>
-          <p class="range-setting">Painted hills</p>
+          <p class="range-setting">Norwegian snowfield</p>
         </header>
         <div class="range-field">
           <canvas class="range-canvas" aria-hidden="true"></canvas>
@@ -92,7 +92,7 @@
           <div class="range-launcher" aria-hidden="true" hidden><span class="range-flight"></span></div>
         </div>
         <div class="range-loadout">
-          <span class="range-prop" aria-hidden="true"></span><span class="range-item">Paper airplane</span>
+          <span class="range-prop" aria-hidden="true"></span><span class="range-item">Snowball</span>
           <span class="range-status" role="status"></span>
         </div>
       </section>
