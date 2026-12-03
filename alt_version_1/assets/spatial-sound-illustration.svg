@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 380" fill="none">
+            <defs><linearGradient id="painting" x1="140" y1="60" x2="340" y2="320" gradientUnits="userSpaceOnUse"><stop stop-color="#315954"/><stop offset="1" stop-color="#182d32"/></linearGradient><linearGradient id="mountain" x1="130" y1="180" x2="360" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#92b9a0"/><stop offset="1" stop-color="#375f61"/></linearGradient><clipPath id="art-clip"><rect x="151" y="76" width="198" height="228" rx="2"/></clipPath></defs>
+            <ellipse cx="250" cy="197" rx="222" ry="95" stroke="#51716b" stroke-opacity=".24" stroke-dasharray="3 8" transform="rotate(-24 250 197)"/>
+            <ellipse cx="250" cy="197" rx="207" ry="145" stroke="#51716b" stroke-opacity=".15" transform="rotate(24 250 197)"/>
+            <path d="M31 198H468M250 23V357" stroke="#56716d" stroke-opacity=".18" stroke-dasharray="3 9"/>
+            <rect x="137" y="62" width="226" height="256" rx="3" fill="#151e20" stroke="#648780" stroke-opacity=".65"/>
+            <rect x="145" y="70" width="210" height="240" rx="2" stroke="#648780" stroke-opacity=".2"/>
+            <g clip-path="url(#art-clip)"><rect x="151" y="76" width="198" height="228" fill="url(#painting)"/><circle cx="287" cy="126" r="25" fill="#d7ca9f"/><path d="M140 260L224 139L290 249L331 192L370 259V320H140Z" fill="url(#mountain)"/><path d="M132 272L189 229L244 267L301 224L372 286V320H132Z" fill="#204a49"/><path d="M256 256C305 265 225 280 281 308" stroke="#98b7a6" stroke-width="11" stroke-opacity=".5"/></g>
+            <g stroke="#85dfc9"><circle cx="215" cy="179" r="5" fill="#85dfc9"/><circle cx="215" cy="179" r="19" opacity=".55"/><circle cx="215" cy="179" r="33" opacity=".2"/><circle cx="295" cy="263" r="4" fill="#85dfc9"/><circle cx="295" cy="263" r="17" opacity=".5"/><circle cx="295" cy="263" r="29" opacity=".2"/></g>
+            <path d="M215 179H103L85 161M295 263H398L416 245" stroke="#85dfc9" stroke-opacity=".6"/><circle cx="85" cy="161" r="3" fill="#85dfc9"/><circle cx="416" cy="245" r="3" fill="#c699b6"/>
+            <g stroke="#85dfc9" stroke-width="2" stroke-linecap="round"><path d="M54 194V205M61 185V213M68 179V220M75 189V210M82 195V204M418 173V184M425 162V194M432 156V200M439 166V190M446 173V184"/></g>
+            <path d="M123 77V48H152M348 48H377V77M123 303V332H152M348 332H377V303" stroke="#85dfc9" stroke-opacity=".55"/>
+          </svg>

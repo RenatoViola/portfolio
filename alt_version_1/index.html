@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161119">
+  <meta name="description" content="Renato Viola, software engineer. Browse projects, experience, and interests.">
+  <title>Renato Viola — Software Engineer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="menu-shell">
+    <a class="brand" href="#profile" aria-label="Renato Viola, profile">
+      <span class="brand-mark" aria-hidden="true">RV</span>
+      <span>Renato Viola<span class="brand-subtitle">Portfolio</span></span>
+    </a>
+    <nav class="menu" aria-label="Main navigation">
+      <a href="#profile">Profile</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#interests">Interests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="rail-trim" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="screen" id="profile" aria-labelledby="profile-title">
+      <div class="screen-bar"><span>Profile</span></div>
+      <div class="profile-layout">
+        <div class="profile-intro">
+          <p class="role-label">Software Engineer</p>
+          <h1 id="profile-title" tabindex="-1">Renato <span>Viola</span></h1>
+          <p class="intro">I build APIs, integrations, and web applications. I want to go deeper into backend development, cloud infrastructure, and DevOps. I’m also interested in how AI agents can help with everyday software development.</p>
+          <div class="profile-actions">
+            <a class="action action-primary" href="#projects">Browse projects</a>
+            <a class="action" href="#contact">Contact</a>
+            <a class="action" href="#range-title">Try the range</a>
+          </div>
+          <p class="degree">M.Sc. Computer Science <span aria-hidden="true">/</span> NOVA FCT</p>
+        </div>
+        <figure class="portrait">
+          <div class="portrait-stage">
+            <div class="portrait-frame">
+              <img src="assets/sketch.jpg" id="portrait-sketch" width="635" height="900" alt="Renato’s hand-drawn caricature with a blue T-shirt and jeans" fetchpriority="high">
+              <img src="assets/norway.jpg" id="portrait-winter" width="674" height="900" alt="Renato in Norway wearing a snow-covered hat and jacket" loading="lazy" hidden>
+              <img src="assets/kratos.webp" id="portrait-kratos" width="712" height="950" alt="Renato with a full beard in Venice" loading="lazy" hidden>
+              <img src="assets/bond.webp" id="portrait-bond" width="950" height="950" alt="Renato’s professional headshot" loading="lazy" hidden>
+            </div>
+          </div>
+          <figcaption class="portrait-caption">
+            <span class="portrait-label" aria-live="polite">Self-portrait</span>
+            <div class="portrait-controls" role="group" aria-label="Portrait view" hidden>
+              <button type="button" data-portrait="sketch" data-caption="Self-portrait" aria-controls="portrait-sketch" aria-pressed="true">Sketch</button>
+              <button type="button" data-portrait="winter" data-caption="In Norway" aria-controls="portrait-winter" aria-pressed="false">Winter</button>
+              <button type="button" data-portrait="kratos" data-caption="In Venice" aria-controls="portrait-kratos" aria-pressed="false">Kratos</button>
+              <button type="button" data-portrait="bond" data-caption="Headshot" aria-controls="portrait-bond" aria-pressed="false">Bond</button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+      <section class="languages" aria-labelledby="languages-title">
+        <h2 id="languages-title">Languages</h2>
+        <dl>
+          <div><dt>Portuguese</dt><dd>Native</dd></div>
+          <div><dt>English</dt><dd>C2</dd></div>
+          <div><dt>German</dt><dd>A1</dd></div>
+        </dl>
+      </section>
+      <section class="target-range" aria-labelledby="range-title" data-theme="sketch">
+        <header class="range-header">
+          <div>
+            <h2 id="range-title" tabindex="-1">Target range</h2>
+            <p id="range-instructions">Choose a sign to open a section.</p>
+          </div>
+          <p class="range-setting">Painted hills</p>
+        </header>
+        <div class="range-field">
+          <canvas class="range-canvas" aria-hidden="true"></canvas>
+          <div class="range-flight" aria-hidden="true" hidden></div>
+          <nav class="range-targets" aria-label="Target range destinations">
+            <a href="#projects"><span class="range-bullseye" aria-hidden="true"></span>Projects</a>
+            <a href="#experience"><span class="range-bullseye" aria-hidden="true"></span>Experience</a>
+            <a href="#interests"><span class="range-bullseye" aria-hidden="true"></span>Interests</a>
+            <a href="#contact"><span class="range-bullseye" aria-hidden="true"></span>Contact</a>
+          </nav>
+        </div>
+        <div class="range-loadout"><span class="range-prop" aria-hidden="true"></span><span class="range-item">Paper airplane</span></div>
+      </section>
+    </section>
+
+    <section class="screen" id="projects" aria-labelledby="projects-title">
+      <div class="screen-bar">
+        <h2 id="projects-title" tabindex="-1">Projects</h2>
+        <a class="section-jump" href="#archive-title">University projects</a>
+      </div>
+      <article class="featured-project">
+        <div class="project-visual">
+          <img class="thesis-art" src="assets/phone-line-art-white-transparent.png" width="1536" height="1024" alt="Line illustration of two hands holding a phone running the Soundscape Player" loading="lazy">
+        </div>
+        <div class="project-copy">
+          <p class="project-kicker">Master&#39;s dissertation</p>
+          <h3>Sonic Painting Exploration</h3>
+          <p>Two Unity prototypes explore how spatial audio can make museum paintings accessible to blind and visually impaired visitors.</p>
+          <div class="project-components">
+            <div>
+              <div>
+                <strong>Soundscape Editor</strong>
+                <p>In the Windows editor, curators can import a painting, place spatial sounds on a grid, and add ambient audio and narration. An interactive preview lets them move through the scene and hear how it sounds from different positions.</p>
+                <a class="text-link component-demo" href="https://youtu.be/5dPQw3jLdD8" target="_blank" rel="noopener noreferrer">Watch editor demo<span class="sr-only"> on YouTube (opens in a new tab)</span></a>
+              </div>
+            </div>
+            <div>
+              <div>
+                <strong>Soundscape Player</strong>
+                <p>On Android, visitors explore a painting with headphones and touch or gamepad controls. A directional scanner plays spoken descriptions of details in the painting. Proximity cues signal nearby sound sources, and visitors can limit how many sounds play at once.</p>
+                <a class="text-link component-demo" href="https://youtu.be/QOAm-azfDE0" target="_blank" rel="noopener noreferrer">Watch player demo<span class="sr-only"> on YouTube (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </div>
+          <ul class="tags" aria-label="Project technologies and focus"><li>Unity 6</li><li>C#</li><li>Spatial audio</li><li>Accessibility</li></ul>
+          <div class="project-actions">
+            <a class="button button-primary project-download" href="https://github.com/RenatoViola/Dissertation-Hub/raw/refs/heads/main/Dissertation_Final_Renato_Viola.pdf" download>Download dissertation (PDF)</a>
+            <a class="text-link project-source" href="https://github.com/RenatoViola/Dissertation-Hub" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Sonic Painting Exploration (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </article>
+      <section class="archive" aria-labelledby="archive-title">
+        <div class="archive-heading">
+          <h3 id="archive-title" tabindex="-1">University projects</h3>
+          <p class="project-count" role="status" aria-atomic="true" hidden></p>
+        </div>
+        <div class="project-browser" id="project-browser">
+          <div class="browser-controls" hidden>
+            <div class="project-filters" role="group" aria-label="Filter projects by topic"></div>
+            <ul class="project-list" aria-label="University projects"></ul>
+          </div>
+          <div class="project-details" id="project-details">
+            <button type="button" class="action project-back" hidden>Back to projects</button>
+            <article class="project-card" data-category="Graphics &amp; Vision" aria-labelledby="particles-title">
+              <p class="project-kicker">Graphics &amp; Vision</p>
+              <h4 tabindex="-1" id="particles-title">Gravitational Particle Simulation</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/ana-maissa-antunes-2a7321b0/" target="_blank" rel="noopener noreferrer" aria-label="Ana Antunes on LinkedIn (opens in a new tab)">Ana Antunes</a></p>
+              <p class="card-summary">Place planets in a 2D scene and see how their gravity bends the paths of emitted particles. GLSL shaders update particle motion and draw the gravitational field in real time.</p>
+              <p class="demo-controls">See the <a href="https://github.com/RenatoViola/CGI-Project-1#controls" target="_blank" rel="noopener noreferrer">controls in the README<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+              <ul class="tags" aria-label="Technologies"><li>WebGL 2</li><li>GLSL</li><li>JavaScript</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-demo" href="https://renatoviola.github.io/CGI-Project-1/" target="_blank" rel="noopener noreferrer">Live demo<span class="sr-only"> of Gravitational Particle Simulation (opens in a new tab)</span></a>
+                <a class="text-link project-source" href="https://github.com/RenatoViola/CGI-Project-1" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Gravitational Particle Simulation (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Graphics &amp; Vision" aria-labelledby="helicopter-title">
+              <p class="project-kicker">Graphics &amp; Vision</p>
+              <h4 tabindex="-1" id="helicopter-title">Helicopter Flight Scene</h4>
+              <p class="card-summary">Control a helicopter over a 3D city and switch between camera views. The helicopter is assembled from geometric primitives, with hierarchical transforms for the body and animated rotors.</p>
+              <p class="demo-controls">See the <a href="https://github.com/RenatoViola/Project2-CGI#controls" target="_blank" rel="noopener noreferrer">controls in the README<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+              <ul class="tags" aria-label="Technologies"><li>WebGL</li><li>GLSL</li><li>JavaScript</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-demo" href="https://renatoviola.github.io/Project2-CGI/" target="_blank" rel="noopener noreferrer">Live demo<span class="sr-only"> of Helicopter Flight Scene (opens in a new tab)</span></a>
+                <a class="text-link project-source" href="https://github.com/RenatoViola/Project2-CGI" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Helicopter Flight Scene (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Graphics &amp; Vision" aria-labelledby="lighting-title">
+              <p class="project-kicker">Graphics &amp; Vision</p>
+              <h4 tabindex="-1" id="lighting-title">Lighting &amp; Shading Lab</h4>
+              <p class="card-summary">An interactive 3D scene for experimenting with point lights, directional lights, and spotlights. Adjust the lights and camera to see how ambient, diffuse, and specular lighting change the scene.</p>
+              <p class="demo-controls">See the <a href="https://github.com/RenatoViola/Project3-CGI#controls" target="_blank" rel="noopener noreferrer">controls in the README<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+              <ul class="tags" aria-label="Technologies"><li>WebGL</li><li>GLSL</li><li>JavaScript</li><li>dat.GUI</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-demo" href="https://renatoviola.github.io/Project3-CGI/" target="_blank" rel="noopener noreferrer">Live demo<span class="sr-only"> of Lighting and Shading Lab (opens in a new tab)</span></a>
+                <a class="text-link project-source" href="https://github.com/RenatoViola/Project3-CGI" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Lighting and Shading Lab (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Geospatial" aria-labelledby="geoweb-title">
+              <p class="project-kicker">Geospatial</p>
+              <h4 tabindex="-1" id="geoweb-title">Stroke Mortality in Portugal</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/diogo-santos-224379295/" target="_blank" rel="noopener noreferrer" aria-label="Diogo Santos on LinkedIn (opens in a new tab)">Diogo Santos</a></p>
+              <p class="card-summary">Explore reported stroke mortality rates in Portugal on an interactive map. Filter by year and region, inspect individual institutions, and compare heatmaps for ischaemic and haemorrhagic stroke.</p>
+              <p class="demo-controls">See the <a href="https://github.com/RenatoViola/GeoWeb#controls" target="_blank" rel="noopener noreferrer">controls in the README<span class="sr-only"> (opens in a new tab)</span></a>.</p>
+              <ul class="tags" aria-label="Technologies"><li>Leaflet</li><li>JavaScript</li><li>PHP</li><li>PostgreSQL</li><li>PostGIS</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-demo" href="https://renato-viola.alwaysdata.net/" target="_blank" rel="noopener noreferrer">Live demo<span class="sr-only"> of Stroke Mortality in Portugal (opens in a new tab)</span></a>
+                <a class="text-link project-source" href="https://github.com/RenatoViola/GeoWeb" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Stroke Mortality in Portugal (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Graphics &amp; Vision" aria-labelledby="gathermind-title">
+              <p class="project-kicker">Graphics &amp; Vision</p>
+              <h4 tabindex="-1" id="gathermind-title">GatherMind Media Editor</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/rafael-pereira-65a3511a4/?locale=en" target="_blank" rel="noopener noreferrer" aria-label="Rafael Pereira on LinkedIn (opens in a new tab)">Rafael Pereira</a></p>
+              <p class="card-summary">A desktop editor for applying filters to images and videos, saving edit versions, and browsing similar media. A webcam search finds files that may contain an object held up to the camera.</p>
+              <ul class="tags" aria-label="Technologies"><li>C++</li><li>openFrameworks</li><li>OpenCV</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-demo" href="https://youtu.be/Ax0enjVV_KU" target="_blank" rel="noopener noreferrer">Video demo<span class="sr-only"> of GatherMind Media Editor on YouTube (opens in a new tab)</span></a>
+                <a class="text-link project-source" href="https://github.com/RenatoViola/CMI-Project" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for GatherMind Media Editor (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Full Stack" aria-labelledby="booking-title">
+              <p class="project-kicker">Full Stack</p>
+              <h4 tabindex="-1" id="booking-title">Holiday Accommodation Booking</h4>
+              <p class="project-credit">
+                With <a href="https://www.linkedin.com/in/david-delgadinho-99b292281/" target="_blank" rel="noopener noreferrer" aria-label="David Delgadinho on LinkedIn (opens in a new tab)">David Delgadinho</a>
+                and <a href="https://www.linkedin.com/in/romaomcosta/" target="_blank" rel="noopener noreferrer" aria-label="Romão Costa on LinkedIn (opens in a new tab)">Romão Costa</a>
+              </p>
+              <p class="card-summary">A web app for browsing holiday apartments and managing reservations. The layered REST API uses Spring Boot, JWT authentication, and an in-memory H2 database. The responsive frontend uses React and Redux.</p>
+              <ul class="tags" aria-label="Technologies"><li>Kotlin</li><li>Spring Boot</li><li>H2</li><li>React</li><li>Redux</li><li>TypeScript</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-demo" href="https://youtu.be/aEz7z3o8EHA" target="_blank" rel="noopener noreferrer">Video demo<span class="sr-only"> of Holiday Accommodation Booking on YouTube (opens in a new tab)</span></a>
+                <a class="text-link project-source" href="https://github.com/RenatoViola/IADIProject2" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Holiday Accommodation Booking (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Cloud" aria-labelledby="cloud-rental-title">
+              <p class="project-kicker">Cloud</p>
+              <h4 tabindex="-1" id="cloud-rental-title">Cloud Property Rental API</h4>
+              <p class="project-credit">
+                With <a href="https://www.linkedin.com/in/nelson-matos-0a32b9390/" target="_blank" rel="noopener noreferrer" aria-label="Nelson Matos on LinkedIn (opens in a new tab)">Nelson Matos</a>
+                and <a href="https://www.linkedin.com/in/pedro-estr%C3%B3ia-921ba9250/" target="_blank" rel="noopener noreferrer" aria-label="Pedro Estróia on LinkedIn (opens in a new tab)">Pedro Estróia</a>
+              </p>
+              <p class="card-summary">A REST API for property listings, availability, bookings, user accounts, and questions on listings. Cosmos DB stores application data, Redis handles sessions and caching, and Azure Blob Storage holds listing media.</p>
+              <ul class="tags" aria-label="Technologies"><li>Java</li><li>RESTEasy</li><li>Azure Cosmos DB</li><li>Redis</li><li>Azure Blob Storage</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/SCC-Project" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Cloud Property Rental API (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Machine Learning" aria-labelledby="trajectory-title">
+              <p class="project-kicker">Machine Learning</p>
+              <h4 tabindex="-1" id="trajectory-title">Trajectory Prediction with Regression</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/joana-wang-2557a3267/" target="_blank" rel="noopener noreferrer" aria-label="Joana Wang on LinkedIn (opens in a new tab)">Joana Wang</a></p>
+              <p class="card-summary">Predicts the 2D positions of three moving bodies from their starting positions and elapsed time. The notebooks compare linear and polynomial regression with k-nearest neighbors and test whether geometric features reduce prediction error.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>Jupyter</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/AA_Assignment_1" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Trajectory Prediction with Regression (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Machine Learning" aria-labelledby="myeloma-title">
+              <p class="project-kicker">Machine Learning</p>
+              <h4 tabindex="-1" id="myeloma-title">Multiple Myeloma Survival Prediction</h4>
+              <p class="project-credit">
+                With <a href="https://www.linkedin.com/in/edgar-cucubica-4580ab24b/" target="_blank" rel="noopener noreferrer" aria-label="Edgar Cucubica on LinkedIn (opens in a new tab)">Edgar Cucubica</a>
+                and <a href="https://www.linkedin.com/in/joana-wang-2557a3267/" target="_blank" rel="noopener noreferrer" aria-label="Joana Wang on LinkedIn (opens in a new tab)">Joana Wang</a>
+              </p>
+              <p class="card-summary">Compares models for estimating survival time from a multiple myeloma dataset with missing values and incomplete follow-up. Experiments test imputation methods and Isomap, then use ridge regression to combine predictions from tree-based models.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>Jupyter</li><li>scikit-learn</li><li>pandas</li><li>Isomap</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/AA_Assignment_2" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Multiple Myeloma Survival Prediction (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Parallel &amp; Concurrent" aria-labelledby="particle-cuda-title">
+              <p class="project-kicker">Parallel &amp; Concurrent</p>
+              <h4 tabindex="-1" id="particle-cuda-title">Particle Storm Simulation with CUDA</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/joaotomas-jpg/" target="_blank" rel="noopener noreferrer" aria-label="João Tomás on LinkedIn (opens in a new tab)">João Tomás</a></p>
+              <p class="card-summary">Uses CUDA kernels to accelerate a C simulation of particle impacts that tracks energy deposited along a surface. Benchmarks compare the GPU implementation with the sequential baseline across input sizes.</p>
+              <ul class="tags" aria-label="Technologies"><li>C</li><li>CUDA</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/CAD-Project-1" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Particle Storm Simulation with CUDA (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Parallel &amp; Concurrent" aria-labelledby="particle-mpi-title">
+              <p class="project-kicker">Parallel &amp; Concurrent</p>
+              <h4 tabindex="-1" id="particle-mpi-title">Particle Storm Simulation with MPI</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/joaotomas-jpg/" target="_blank" rel="noopener noreferrer" aria-label="João Tomás on LinkedIn (opens in a new tab)">João Tomás</a></p>
+              <p class="card-summary">Splits a particle impact simulation across MPI processes. Each process exchanges boundary values with its neighbors, and local energy peaks are combined to find the overall maximum. Benchmarks compare performance as the process count grows.</p>
+              <ul class="tags" aria-label="Technologies"><li>C</li><li>MPI</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/CAD-Project-2" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Particle Storm Simulation with MPI (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Parallel &amp; Concurrent" aria-labelledby="gophers-restaurant-title">
+              <p class="project-kicker">Parallel &amp; Concurrent</p>
+              <h4 tabindex="-1" id="gophers-restaurant-title">Restaurant for Gophers</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/daniel-eugenio21/" target="_blank" rel="noopener noreferrer" aria-label="Daniel Eugénio on LinkedIn (opens in a new tab)">Daniel Eugénio</a></p>
+              <p class="card-summary">Simulates a restaurant where customers, chefs, and waiters run concurrently. Goroutines and channels coordinate orders from placement to delivery, while contexts track customer deadlines so workers can skip expired orders.</p>
+              <ul class="tags" aria-label="Technologies"><li>Go</li><li>Goroutines</li><li>Channels</li><li>Go contexts</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/Go-Project" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Restaurant for Gophers (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Parallel &amp; Concurrent" aria-labelledby="bakery-title">
+              <p class="project-kicker">Parallel &amp; Concurrent</p>
+              <h4 tabindex="-1" id="bakery-title">Cake Bakery Simulation in Rust</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/daniel-eugenio21/" target="_blank" rel="noopener noreferrer" aria-label="Daniel Eugénio on LinkedIn (opens in a new tab)">Daniel Eugénio</a></p>
+              <p class="card-summary">Simulates several days in a bakery, with concurrent cake production, customer arrivals, and service for regular and priority customers. Locks protect shared state, and a condition variable lets workers wait for customers when queues are empty.</p>
+              <ul class="tags" aria-label="Technologies"><li>Rust</li><li>Threads</li><li>Mutexes</li><li>Condition variables</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/Rust-project" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Cake Bakery Simulation in Rust (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Parallel &amp; Concurrent" aria-labelledby="erlang-vcs-title">
+              <p class="project-kicker">Parallel &amp; Concurrent</p>
+              <h4 tabindex="-1" id="erlang-vcs-title">Mini Version Control System in Erlang</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/daniel-eugenio21/" target="_blank" rel="noopener noreferrer" aria-label="Daniel Eugénio on LinkedIn (opens in a new tab)">Daniel Eugénio</a></p>
+              <p class="card-summary">An in-memory prototype that tracks file versions and contributors, supports collaborator invitations, and notifies subscribers about changes. An Erlang/OTP server manages repository state and sends updates to separate listener processes.</p>
+              <ul class="tags" aria-label="Technologies"><li>Erlang</li><li>OTP</li><li>gen_server</li><li>Message passing</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/Erlang-Project" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for Mini Version Control System in Erlang (opens in a new tab)</span></a>
+              </div>
+            </article>
+
+            <article class="project-card" data-category="Programming Languages" aria-labelledby="microml-title">
+              <p class="project-kicker">Programming Languages</p>
+              <h4 tabindex="-1" id="microml-title">MicroML Interpreter and Compiler</h4>
+              <p class="project-credit">With <a href="https://www.linkedin.com/in/joana-wang-2557a3267/" target="_blank" rel="noopener noreferrer" aria-label="Joana Wang on LinkedIn (opens in a new tab)">Joana Wang</a></p>
+              <p class="card-summary">Implements a small OCaml-inspired language with first-class functions, mutable references, and loops. Programs are parsed with JavaCC and statically type-checked before being interpreted or compiled to JVM bytecode with Jasmin.</p>
+              <ul class="tags" aria-label="Technologies"><li>Java</li><li>JavaCC</li><li>Jasmin</li><li>JVM bytecode</li></ul>
+              <div class="project-actions">
+                <a class="text-link project-source" href="https://github.com/RenatoViola/Interpreter-And-Compiler-Project" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> repository for MicroML Interpreter and Compiler (opens in a new tab)</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="screen" id="experience" aria-labelledby="experience-title">
+      <h2 class="screen-bar" id="experience-title" tabindex="-1">Experience</h2>
+      <div class="experience-layout">
+        <div class="timeline">
+          <article class="experience-entry">
+                <div class="experience-meta mono"><span>NOV 2025 — NOV 2026</span><span>LISBON, PT</span></div>
+            <h3>Critical TechWorks <span>BMW Group</span></h3>
+            <p class="role">Full-Stack Software Engineer</p>
+            <p>I worked full-stack on CO2MOS Controlling, a sustainability-assessment application built with Angular, Java/Quarkus and PostgreSQL. My contributions included country-based reporting-type configuration and generated naming, PCF aggregation and recalculation, evaluation history, and a job-execution dashboard backend. Across these features, I worked on domain rules, SQL and migrations, asynchronous processing, frontend integration and automated testing.</p>
+            <ul class="tags"><li>Java / Quarkus</li><li>Angular</li><li>PostgreSQL</li><li>Flyway</li></ul>
+          </article>
+
+          <article class="experience-entry">
+                <div class="experience-meta mono"><span>MAR 2023 — JUL 2023</span><span>LISBON, PT</span></div>
+            <h3>GMV</h3>
+            <p class="role">Full-Stack Software Engineer Intern</p>
+            <p>At GMV, I helped build software for reviewing autonomous underwater vehicle missions. I redesigned sonar analysis screens in Angular and added features for generating reports and detecting mine depth. I also built REST endpoints in ASP.NET Core and moved data from JSON files into MongoDB.</p>
+            <ul class="tags"><li>C# / ASP.NET Core</li><li>Angular</li><li>MongoDB</li></ul>
+          </article>
+        </div>
+        <aside class="education-panel" aria-labelledby="education-title">
+          <p class="project-kicker">Education</p>
+          <h3 id="education-title">NOVA FCT</h3>
+          <p class="school-name">NOVA School of Science and Technology</p>
+          <div class="education-item">
+            <span class="mono">2023 — 2025</span>
+            <h4>M.Sc. Computer Science</h4>
+            <p>Particular interests in concurrent and high-performance computing, with a dissertation on accessibility through sound.</p>
+          </div>
+          <div class="education-item">
+            <span class="mono">2020 — 2023</span>
+            <h4>B.Sc. Computer Science</h4>
+          </div>
+          <div class="toolkit">
+            <h4>Toolkit</h4>
+            <p>Java, TypeScript, C#, Python, SQL, C++</p>
+            <p>Git, Docker, Unity, Quarkus, Angular, PostgreSQL</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen" id="interests" aria-labelledby="interests-title">
+      <h2 class="screen-bar" id="interests-title" tabindex="-1">Interests</h2>
+      <div class="interest-list">
+        <article class="interest">
+          <h3>Martial arts and gym</h3>
+          <p>I previously practised Shotokan Karate (1st dan) and Aikido (1st kyu). These days, I go to the gym.</p>
+          <div class="interest-photos" aria-hidden="true">
+            <img src="assets/interests/martial-arts-1.webp" loading="lazy" decoding="async" alt="">
+            <img src="assets/interests/martial-arts-2.webp" loading="lazy" decoding="async" alt="">
+          </div>
+        </article>
+        <article class="interest">
+          <h3>Drawing and baking</h3>
+          <p>I enjoy drawing fictional characters and occasionally baking Portuguese favourites, especially pastéis de nata and queijadas.</p>
+          <div class="interest-photos" aria-hidden="true">
+            <img src="assets/interests/drawing.webp" loading="lazy" decoding="async" alt="">
+            <img src="assets/interests/baking.webp" loading="lazy" decoding="async" alt="">
+          </div>
+        </article>
+        <article class="interest">
+          <h3>Games</h3>
+          <p>Cyberpunk 2077, Red Dead Redemption 2, Death Stranding, and Resident Evil.</p>
+          <div class="interest-photos" aria-hidden="true">
+            <img src="assets/interests/cyberpunk.webp" loading="lazy" decoding="async" alt="">
+            <img src="assets/interests/death-stranding.webp" loading="lazy" decoding="async" alt="">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen" id="contact" aria-labelledby="contact-title">
+      <h2 class="screen-bar" id="contact-title" tabindex="-1">Contact</h2>
+      <div class="contact-panel">
+        <p>I'm interested in backend and full-stack roles with room to grow in DevOps and cloud infrastructure.</p>
+        <div class="contact-links">
+          <a class="contact-email" href="mailto:renato.viola.dev@gmail.com">renato.viola.dev@gmail.com</a>
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/renato-viola/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+            <a href="https://github.com/RenatoViola" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
